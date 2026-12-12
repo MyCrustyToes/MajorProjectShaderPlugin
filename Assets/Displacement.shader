@@ -1,4 +1,4 @@
-Shader "Custom/BasicShader"
+Shader "Custom/DisplacementShader"
 {
 	Properties
 	{
@@ -30,8 +30,12 @@ Shader "Custom/BasicShader"
 				float4 vertex : SV_POSITION;
 				float2 uv : TEXCOORD0;
 				float3 normal : TEXCOORD1;
+				float disValue: value;
 			};
- 
+			CBUFFER_START(MyRarelyUpdatedVariables)
+			float disValue;
+			CBUFFER_END
+			float value;
 			sampler2D _MainTex;
 			float4 _Color;
 			float _Amount;
@@ -40,16 +44,17 @@ Shader "Custom/BasicShader"
 			{
 				v2f o;
 				o.vertex = UnityObjectToClipPos(v.vertex);
-				float value = tex2Dlod(_DisplacementTexture, o.vertex) * _Amount; 
-				o.vertex.xyz += v.normal * value * sin(_Time.y * 30);
+				value = sin(_Time.y * 15) * _Amount; 
+				o.vertex.xyz += v.normal * value * tex2Dlod(_DisplacementTexture, o.vertex).r;
 				o.uv = v.uv; //passes the uv from the mesh info (in the vertex shader) to the data that'll be given to the pixel shader
 				o.normal = v.normal; //passes the normal from the mesh info (in the vertex shader) to the data that'll be given to the pixel shader
+				o.disValue = value;
 				return o;
 			}
  
 			fixed4 frag(v2f i) : SV_Target
 			{
-				return tex2D(_MainTex, i.uv) * _Color; //returns the color, "sampled"/calculated from the texture
+				return tex2D(_MainTex, i.uv) * _Color + i.disValue; //returns the color, "sampled"/calculated from the texture
 			}
  
 			ENDCG
