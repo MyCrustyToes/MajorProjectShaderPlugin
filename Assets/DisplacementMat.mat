@@ -38,7 +38,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amount: 0.1
+    - _Amount: 0.3
     - _EnableExternalAlpha: 0
     m_Colors:
     - _Color: {r: 0.754717, g: 0.6741416, b: 0.33819866, a: 0.36078432}
