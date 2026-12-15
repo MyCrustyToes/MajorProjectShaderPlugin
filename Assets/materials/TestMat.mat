@@ -40,11 +40,11 @@ Material:
     - _DissolveTex:
         m_Texture: {fileID: 2800000, guid: 1c93b213daf69b849825224f5ebabff5, type: 3}
         m_Scale: {x: 2, y: 2}
-        m_Offset: {x: 0, y: 0}
+        m_Offset: {x: 3, y: 2}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 2cdde03946259904aba1f97383638a9b, type: 3}
         m_Scale: {x: 2, y: 2}
-        m_Offset: {x: 1, y: 0}
+        m_Offset: {x: 1, y: 1}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -61,9 +61,9 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Threshold: 0.15
+    - _Threshold: 0.1
     m_Colors:
-    - _Color: {r: 0.2953007, g: 0.3973056, b: 0.89433956, a: 0.61960787}
+    - _Color: {r: 0.6586017, g: 0.35760054, b: 0.6603774, a: 1}
     - _ScrollVel: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
